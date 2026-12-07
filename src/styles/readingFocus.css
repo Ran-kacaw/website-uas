@@ -1,0 +1,22 @@
+/* Sorot-baca: paragraf di garis tengah layar penuh, sisanya 0.4.
+   Jarak antar blok memakai padding, bukan margin, supaya selalu tepat satu blok aktif. */
+
+[data-reading-block] {
+  padding-block: 3rem;
+  margin: 0;
+}
+
+.js-focus [data-reading-block] {
+  opacity: 0.4;
+  transition: opacity 0.35s ease-out;
+}
+
+.js-focus [data-reading-block].is-reading-active {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  [data-reading-block] {
+    padding-block: 1.75rem;
+  }
+}

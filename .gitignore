@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+#trash
+.impeccable
+.refs
+ANIMATION_MAP.md
+MASTER_PROMPT_ITALY_v3.md
+PRODUCT.md
+user comment.md
