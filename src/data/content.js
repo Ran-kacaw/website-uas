@@ -1,208 +1,228 @@
-// Seluruh naskah dari §5 master prompt, disimpan sebagai string persis.
-// Jangan mengubah satu kata pun. Penanda ** dan * dirender oleh renderRichText.
+// Naskah final dari prompt revisi. Disimpan persis; jangan diubah, diringkas, atau ditambah.
+// Penanda **tebal** dan *miring* dirender oleh renderRichText.
 
-export const heroSection = {
-  id: 'hero',
+export const p01Opening = {
+  id: 'opening',
   number: '01',
-  mediaId: 'S01-HERO-MAIN',
-  side: 'left',
-  title: 'ITALIA: TEMPAT DI MANA KECEPATAN MENJADI BAGIAN DARI CERITA',
-  subtitle:
-    'Lebih dari sekadar negeri dengan sejarah, arsitektur, dan keindahan alam, Italia juga menjadi rumah bagi dunia otomotif dan motorsport yang memiliki daya tarik tersendiri.',
-  opening: [
-    'Bagi para penggemar otomotif, Italia bukan hanya sebuah negara untuk dikunjungi, tetapi juga tempat untuk mengenal lebih dekat sejarah, semangat, dan budaya di balik dunia kendaraan bermotor.',
-    'Dari nama besar Ferrari dan para penggemarnya, atmosfer balap di sirkuit legendaris Monza, hingga koleksi mobil bersejarah di Ferrari Museum Maranello, Italia menawarkan pengalaman wisata yang berbeda bagi siapa pun yang memiliki ketertarikan terhadap dunia otomotif.',
-  ],
+  title: 'ITALIA: AUTOMOTIVE & MOTORSPORT PARADISE',
+  mediaId: 'P01-OPENING-ITALIA',
 }
 
-export const whyItalySection = {
-  id: 'why-italy',
-  number: '02',
-  mediaId: 'S02-WHY-ITALY',
-  side: 'right',
-  title: 'MENGAPA ITALIA MENJADI DESTINASI BAGI PENGGEMAR OTOMOTIF?',
-  paragraphs: [
-    'Italia memiliki hubungan panjang dengan perkembangan dunia otomotif. Negara ini dikenal melalui sejumlah merek kendaraan yang memiliki karakter desain, identitas, dan sejarah balap yang kuat.',
-    'Namun, daya tarik Italia tidak berhenti pada kendaraan yang diproduksi di sana. Pengunjung juga dapat mendatangi tempat-tempat yang menjadi bagian dari perjalanan merek otomotif tersebut.',
-    'Salah satu kawasan yang menarik perhatian adalah Motor Valley di Emilia-Romagna. Kawasan ini dikenal sebagai pusat warisan otomotif Italia, dengan berbagai museum, produsen kendaraan, dan pengalaman wisata yang berkaitan dengan dunia mesin.',
-    'Melalui perjalanan ini, pengunjung dapat mengenal tiga sisi menarik Italia: budaya penggemar Ferrari, pengalaman mengunjungi sirkuit balap legendaris, serta kesempatan melihat langsung koleksi kendaraan yang menjadi bagian dari sejarah otomotif.',
-  ],
-}
-
-export const ferrariSection = {
-  id: 'ferrari',
+export const p03Tourism = {
+  id: 'pariwisata',
   number: '03',
-  mediaId: 'S03-FERRARI-CARS',
-  side: 'left',
-  title: 'FERRARI: IKON OTOMOTIF YANG MEMBAWA NAMA ITALIA KE DUNIA',
+  title: 'APA ITU PARIWISATA?',
   paragraphs: [
-    'Ketika berbicara tentang otomotif Italia, Ferrari menjadi salah satu nama yang paling mudah dikenali. Identik dengan warna merah, desain khas, dan sejarah panjang dalam dunia balap, Ferrari telah berkembang menjadi salah satu simbol otomotif Italia yang dikenal secara internasional.',
-    'Kisah Ferrari berkaitan erat dengan Enzo Ferrari. Pada tahun 1929, ia mendirikan Scuderia Ferrari di Modena. Perjalanan Ferrari sebagai pembuat mobil dengan namanya sendiri kemudian dimulai melalui Ferrari 125 S yang pertama kali dinyalakan pada tahun 1947 di Maranello.',
-    'Sejak saat itu, Ferrari terus membangun identitasnya melalui dunia balap dan kendaraan jalan raya. Hubungan antara desain, performa, serta sejarah kompetisi menjadikan Ferrari lebih dari sekadar merek kendaraan bagi banyak penggemarnya.',
-    'Maranello pun menjadi tempat yang memiliki arti khusus bagi para pencinta Ferrari. Kota ini bukan hanya berkaitan dengan sejarah perusahaan tersebut, tetapi juga menjadi salah satu tujuan yang dapat dikunjungi untuk mengenal dunia Ferrari lebih dekat.',
+    'Pariwisata merupakan kegiatan seseorang atau sekelompok orang yang melakukan perjalanan ke suatu tempat di luar lingkungan tempat tinggalnya untuk sementara waktu. Perjalanan tersebut dapat dilakukan untuk berlibur, mencari pengalaman baru, menikmati hiburan, mengenal budaya, maupun memenuhi berbagai kepentingan pribadi.',
+    'Namun, pariwisata bukan hanya tentang mengunjungi tempat-tempat terkenal. Pariwisata juga dapat dipandang sebagai bentuk hasrat dan ketertarikan seseorang untuk mendatangi suatu tempat demi memenuhi keinginan, minat, atau hobi yang mereka miliki.',
+    'Ada orang yang bepergian untuk menikmati keindahan alam, ada yang ingin menyaksikan konser musisi favorit, dan ada pula yang rela melakukan perjalanan jauh untuk menyaksikan pertandingan olahraga secara langsung. Hal inilah yang membuat pariwisata memiliki begitu banyak bentuk dan pengalaman.',
+  ],
+  subsection: {
+    title: 'MENGAPA ITALIA?',
+    paragraphs: [
+      'Setiap negara memiliki daya tarik yang membuatnya layak untuk dikunjungi. Namun, Italia menjadi salah satu destinasi yang memiliki begitu banyak alasan untuk menarik perhatian wisatawan dari berbagai penjuru dunia.',
+      'Negara ini menawarkan perpaduan antara sejarah peradaban, karya seni dan arsitektur, pemandangan alam, kuliner khas, hingga kota-kota yang memiliki karakter unik. Dari kanal-kanal romantis di Venesia, peninggalan sejarah di Roma, karya seni di Florence, hingga keindahan pesisir Amalfi, setiap wilayah menawarkan pengalaman perjalanan yang berbeda.',
+      'Tidak mengherankan jika Italia menjadi tujuan wisata bagi berbagai kalangan. Ada yang datang untuk menikmati sejarah, ada yang mencari pengalaman kuliner, ada yang tertarik pada fashion dan desain, serta ada yang ingin menjelajahi keindahan alamnya.',
+    ],
+  },
+  transition: {
+    paragraphs: [
+      'Kali ini, kita tidak akan berfokus pada destinasi wisata mainstream seperti bangunan bersejarah, pantai, atau tempat-tempat yang sudah sering menjadi tujuan wisatawan.',
+      'Kita akan melihat Italia dari sudut pandang yang mungkin belum banyak dibahas dalam perjalanan wisata biasa: dunia otomotif.',
+      'Bagi sebagian orang, suara mesin, desain kendaraan, sejarah kompetisi, dan atmosfer sirkuit merupakan daya tarik yang sama menariknya dengan keindahan sebuah kota.',
+      'Italia memiliki banyak hal untuk ditawarkan kepada mereka yang memiliki ketertarikan tersebut.',
+    ],
+    closing:
+      'Mari mengenal Italia dari sisi yang berbeda: sebuah destinasi bagi para pencinta otomotif dan motorsport.',
+  },
+  destinationCards: [
+    { mediaId: 'P03-DESTINATION-VENICE', caption: 'Venesia' },
+    { mediaId: 'P03-DESTINATION-ROME', caption: 'Roma' },
   ],
 }
 
-export const tifosiSection = {
-  id: 'tifosi',
+export const p04Heritage = {
+  id: 'warisan',
   number: '04',
-  mediaId: 'S04-TIFOSI-CROWD',
-  side: 'left',
-  title: 'TIFOSI: KETIKA DUKUNGAN MENJADI BAGIAN DARI IDENTITAS FERRARI',
-  paragraphsBeforeQuote: [
-    'Daya tarik Ferrari tidak hanya berasal dari mobil dan prestasinya di lintasan. Salah satu hal yang membuat Ferrari begitu istimewa adalah para pendukungnya yang dikenal dengan sebutan Tifosi.',
-    'Dalam dunia Formula 1, Tifosi merujuk pada para penggemar Ferrari yang dikenal memiliki dukungan kuat terhadap tim tersebut. Mereka sering terlihat memenuhi tribun dengan pakaian, bendera, dan atribut berwarna merah, terutama ketika Ferrari berlaga di Italia.',
-    'Antusiasme ini membuat suasana Grand Prix Italia memiliki karakter tersendiri. Bagi para pengunjung, menyaksikan dukungan para Tifosi secara langsung dapat menjadi pengalaman yang berbeda dari sekadar menonton perlombaan.',
-    'Kuatnya hubungan antara Ferrari dan para pendukungnya pernah digambarkan oleh komentator motorsport Will Buxton dalam serial dokumenter *Formula 1: Drive to Survive* Season 6, Episode 8, yang berjudul *Forza Ferrari*.',
-  ],
-  quote:
-    '“There are two religions in Italy. There’s the Catholic Church, and there’s Ferrari.”',
-  paragraphsAfterQuote: [
-    'Kalimat tersebut merupakan ungkapan hiperbolis untuk menggambarkan kuatnya kedekatan sebagian penggemar dengan Ferrari, bukan pernyataan harfiah bahwa seluruh masyarakat Italia mendukung Ferrari.',
-    'Bagi wisatawan yang datang ketika berlangsungnya Grand Prix Italia, suasana para Tifosi menjadi salah satu daya tarik yang dapat membuat pengalaman berkunjung terasa lebih berkesan.',
+  title: 'ITALIA: DI BALIK WARISAN DAN KECEPATAN',
+  mediaId: 'P04-VIDEO-MOTOR-VALLEY',
+  cardMediaIds: ['P04-CARD-VEHICLE', 'P04-CARD-PADDOCK'],
+  subsections: [
+    {
+      title: 'MENGAPA ITALIA MENJADI DESTINASI BAGI PENGGEMAR OTOMOTIF?',
+      paragraphs: [
+        'Italia memiliki hubungan panjang dengan dunia otomotif. Negara ini dikenal melalui berbagai produsen kendaraan yang memiliki ciri khas tersendiri, mulai dari desain, teknologi, hingga keterlibatannya dalam dunia balap.',
+        'Namun, alasan untuk mengunjungi Italia tidak hanya terletak pada nama-nama besar tersebut. Negara ini juga memiliki berbagai tempat yang memungkinkan wisatawan mengenal dunia otomotif secara langsung.',
+        'Mulai dari museum yang menyimpan koleksi kendaraan bersejarah, kawasan yang menjadi pusat perkembangan industri otomotif, hingga sirkuit yang memiliki peran penting dalam perjalanan motorsport dunia.',
+        'Hal-hal tersebut menjadikan Italia sebagai destinasi yang menawarkan pengalaman lebih dari sekadar melihat kendaraan.',
+      ],
+    },
+    {
+      title: 'WARISAN OTOMOTIF YANG MENJADI IDENTITAS ITALIA',
+      paragraphs: [
+        'Dunia otomotif telah menjadi salah satu bagian yang dikenal dari identitas Italia. Nama seperti Ferrari, Lamborghini, Maserati, Pagani, dan Ducati memperlihatkan bagaimana negara ini memiliki kontribusi dalam berbagai bidang kendaraan bermotor.',
+        'Setiap merek memiliki karakter dan perjalanan tersendiri. Ada yang dikenal melalui mobil sport, ada yang menonjolkan desain eksklusif, dan ada pula yang memiliki sejarah kuat dalam dunia sepeda motor.',
+        'Bagi wisatawan, keberadaan merek-merek tersebut membuka kesempatan untuk mengenal lebih dekat perkembangan desain dan teknologi kendaraan melalui museum serta destinasi yang berkaitan dengan sejarahnya.',
+      ],
+    },
+    {
+      title: 'MOTOR VALLEY: KAWASAN YANG MENYATUKAN DUNIA OTOMOTIF',
+      paragraphs: [
+        'Salah satu kawasan yang menarik perhatian para pencinta otomotif adalah Motor Valley di Emilia-Romagna.',
+        'Kawasan ini dikenal sebagai pusat perkembangan sejumlah merek otomotif Italia. Di dalamnya terdapat berbagai museum dan destinasi yang berkaitan dengan sejarah kendaraan serta motorsport.',
+        'Keberadaan Ferrari, Lamborghini, Pagani, dan Ducati menjadikan kawasan ini menarik untuk dijelajahi oleh wisatawan yang ingin mengenal dunia otomotif dari berbagai sudut.',
+        'Motor Valley memperlihatkan bahwa pengalaman wisata otomotif di Italia tidak hanya berpusat pada satu merek atau satu tempat, tetapi tersebar melalui berbagai destinasi yang memiliki cerita masing-masing.',
+      ],
+    },
+    {
+      title: 'DARI WARISAN OTOMOTIF MENUJU PENGALAMAN WISATA',
+      paragraphs: [
+        'Italia tidak hanya menawarkan kesempatan untuk melihat kendaraan sebagai sebuah karya teknologi. Pengunjung juga dapat merasakan atmosfer dunia balap melalui sirkuit, mengenal sejarah kompetisi, serta melihat secara langsung koleksi kendaraan yang menjadi bagian dari perkembangan industri otomotif.',
+        'Dua destinasi yang akan menjadi fokus perjalanan kita berikutnya adalah Autodromo Nazionale Monza dan Ferrari Museum Maranello.',
+        'Keduanya menawarkan pengalaman berbeda: satu membawa pengunjung lebih dekat dengan atmosfer sirkuit balap, sementara yang lainnya mengajak mereka mengenal sejarah kendaraan melalui koleksi museum.',
+      ],
+      closing: 'Dari lintasan balap hingga ruang pamer, perjalanan otomotif kita di Italia dimulai.',
+    },
   ],
 }
 
-export const monzaSection = {
-  id: 'monza',
+export const p05GrandPrix = {
+  id: 'grand-prix',
   number: '05',
-  mediaId: 'S05-MONZA-AERIAL',
-  side: 'right',
-  title: 'MONZA: THE TEMPLE OF SPEED',
+  title: 'KETIKA DUNIA BALAP MENJADI BAGIAN DARI PENGALAMAN WISATA',
+  mediaId: 'P05-VIDEO-GRAND-PRIX',
   paragraphs: [
-    'Bagi penggemar balap, Autodromo Nazionale Monza merupakan salah satu destinasi yang patut dikenal ketika berkunjung ke Italia.',
-    'Sirkuit ini dibangun pada tahun 1922 dan dikenal luas dengan julukan *The Temple of Speed*. Monza memiliki tempat penting dalam sejarah motorsport dunia dan menjadi salah satu sirkuit ikonik yang identik dengan penyelenggaraan Grand Prix Italia.',
-    'Karakter lintasannya yang dikenal cepat menjadikan Monza memiliki daya tarik tersendiri. Suasana sirkuit, sejarah perlombaan, dan dukungan para penggemar membuat tempat ini menjadi lebih dari sekadar arena balap.',
-    'Bagi pengunjung, Monza menawarkan kesempatan untuk melihat langsung salah satu tempat yang menjadi bagian dari sejarah Formula 1. Bahkan bagi orang yang tidak datang saat akhir pekan perlombaan, sirkuit ini tetap memiliki pengalaman wisata yang dapat dinikmati melalui program kunjungan yang tersedia.',
+    'Salah satu hal yang membuat sebuah perlombaan motorsport menarik bukan hanya kendaraan yang melaju di lintasan, tetapi juga suasana yang tercipta di sekelilingnya.',
+    'Di Italia, atmosfer tersebut dapat terlihat jelas ketika berlangsungnya Grand Prix Italia. Ribuan penggemar datang untuk menyaksikan perlombaan, memenuhi tribun, membawa bendera, dan memberikan dukungan kepada pembalap maupun tim favorit mereka.',
+    'Salah satu kelompok pendukung yang paling dikenal adalah Tifosi, sebutan bagi para penggemar Ferrari. Kehadiran mereka dengan atribut merah memberikan karakter tersendiri pada suasana balapan di Italia.',
+    'Meski Ferrari menjadi salah satu pusat perhatian, pengalaman menyaksikan Grand Prix Italia tidak terbatas pada penggemarnya saja. Penonton juga dapat menikmati persaingan antarpembalap, suasana sirkuit, dan kemeriahan acara yang hanya bisa dirasakan secara langsung.',
+    'Bagi wisatawan, menyaksikan perlombaan di Italia dapat menjadi pengalaman perjalanan yang berbeda dari wisata pada umumnya.',
   ],
+  funFact: {
+    label: 'FUN FACT',
+    title: 'TIFOSI',
+    text: 'Istilah Tifosi identik dengan pendukung Ferrari. Kehadiran mereka menjadi salah satu ciri khas atmosfer Grand Prix Italia.',
+    mediaId: 'P05-TIFOSI-CARD',
+  },
 }
 
-export const monzaExperienceSection = {
-  id: 'monza-experience',
+export const p06Monza = {
+  id: 'monza',
   number: '06',
-  mediaId: 'S06-MONZA-EXPERIENCE',
-  side: 'right',
-  title: 'LEBIH DEKAT DENGAN DUNIA BALAP DI MONZA',
+  title: 'MONZA: THE TEMPLE OF SPEED',
+  mediaId: 'P06-VIDEO-MONZA',
   paragraphs: [
-    'Mengunjungi Monza tidak selalu harus menunggu berlangsungnya Grand Prix. Sirkuit ini juga menyediakan pengalaman kunjungan bagi penggemar yang ingin mengenal bagian-bagian di balik penyelenggaraan perlombaan.',
-    'Melalui program *Tour Experience*, pengunjung berkesempatan menjelajahi beberapa area sirkuit, seperti Press Room, Briefing Room, podium, hingga Elevated Track yang menjadi bagian dari sejarah Monza.',
-    'Selain itu, tersedia pula program *Track Tour* yang membawa pengunjung menyusuri lintasan menggunakan kendaraan seperti minivan atau bus, sehingga mereka dapat melihat beberapa tikungan dan bagian ikonik sirkuit dari dekat.',
-    'Pengalaman tersebut memberikan sudut pandang berbeda tentang bagaimana sebuah sirkuit balap bekerja dan mengapa Monza memiliki tempat khusus dalam dunia motorsport.',
-    'Ketersediaan kunjungan dan akses ke area tertentu dapat berubah mengikuti jadwal kegiatan serta operasional sirkuit. Karena itu, pengunjung perlu memeriksa informasi dan melakukan pemesanan melalui kanal resmi sebelum datang.',
+    'Bagi penggemar motorsport, mengunjungi sirkuit legendaris merupakan salah satu pengalaman yang memiliki daya tarik tersendiri. Di Italia, salah satu tempat yang tidak boleh dilewatkan adalah Autodromo Nazionale Monza.',
+    'Dibangun pada tahun 1922, Monza telah menjadi bagian penting dari sejarah motorsport dunia. Sirkuit ini dikenal dengan julukan The Temple of Speed, yang menggambarkan karakter lintasannya yang terkenal cepat.',
+    'Monza juga menjadi tuan rumah Grand Prix Italia dan memiliki hubungan panjang dengan perjalanan Formula 1. Kombinasi antara sejarah, karakter lintasan, dan atmosfer penonton membuatnya menjadi salah satu destinasi motorsport yang menarik untuk dikunjungi.',
+    'Bahkan bagi orang yang bukan penggemar Formula 1, mengunjungi tempat bersejarah seperti Monza dapat memberikan pengalaman berbeda: melihat secara langsung bagaimana sebuah sirkuit balap menjadi bagian dari identitas suatu negara.',
   ],
+  funFacts: [
+    {
+      title: 'SEJARAH MONZA',
+      text: 'Autodromo Nazionale Monza dibangun pada tahun 1922 dan dikenal sebagai salah satu sirkuit bersejarah dalam dunia motorsport.',
+      mediaId: 'P06-FUNFACT-HISTORY',
+    },
+    {
+      title: 'KEMENANGAN ITALIA DI MONZA 2026',
+      text: 'Kimi Antonelli memenangkan Grand Prix Italia 2026 bersama Mercedes. Ia menjadi pembalap Italia pertama yang memenangkan balapan tersebut di Monza sejak Ludovico Scarfiotti pada 1966.',
+      mediaId: 'P06-FUNFACT-2026',
+    },
+  ],
+  imolaNote:
+    'Autodromo Enzo e Dino Ferrari di Imola merupakan sirkuit lain yang dikenal dalam dunia motorsport Italia, sehingga dapat menjadi alternatif destinasi bagi wisatawan yang tertarik pada sejarah balap.',
 }
 
-export const monzaGrandPrixSection = {
-  id: 'monza-gp-2026',
+export const p07MonzaTour = {
+  id: 'monza-tour',
   number: '07',
-  mediaId: 'S07-ANTONELLI-PODIUM-2026',
-  side: 'right',
-  yearMarker: '2026',
-  title: 'FAKTA MENARIK: KEMENANGAN ITALIA DI MONZA 2026',
+  title: 'LEBIH DEKAT DENGAN DUNIA BALAP DI MONZA',
+  mediaId: 'P07-CIRCUIT-AREA',
   paragraphs: [
-    'Pada 6 September 2026, Grand Prix Italia di Monza menghadirkan kemenangan bagi pembalap asal Italia, Kimi Antonelli.',
-    'Antonelli berhasil finis di posisi pertama bersama Mercedes, disusul rekan setimnya, George Russell, di posisi kedua. Max Verstappen dari Red Bull Racing melengkapi posisi ketiga.',
-    'Kemenangan ini memiliki arti tersendiri karena Antonelli menjadi pembalap Italia pertama yang memenangkan Grand Prix Italia di Monza sejak Ludovico Scarfiotti pada tahun 1966.',
-    'Hasil tersebut menunjukkan bahwa Monza tetap menjadi panggung penting dalam dunia motorsport, tempat berbagai cerita dan momen bersejarah terus tercipta.',
+    'Mengunjungi Monza tidak selalu harus menunggu berlangsungnya Grand Prix. Sirkuit ini juga menawarkan pengalaman wisata bagi pengunjung yang ingin melihat lebih dekat tempat-tempat di balik penyelenggaraan perlombaan.',
+    'Melalui program Tour Experience, pengunjung dapat mengikuti tur berpemandu untuk mengenal sejarah sirkuit dan mengunjungi beberapa area yang berkaitan dengan kegiatan balap, seperti Press Room, Briefing Room, podium, dan Race Control.',
+    'Ada pula Track Tour, yang memberikan kesempatan kepada pengunjung untuk menyusuri lintasan menggunakan kendaraan tur seperti minivan atau bus. Dengan cara ini, mereka dapat melihat secara langsung tikungan dan bagian lintasan yang biasanya hanya terlihat melalui siaran perlombaan.',
+    'Pengalaman tersebut memberikan perspektif berbeda tentang sebuah sirkuit. Pengunjung tidak hanya melihat lintasan dari tribun, tetapi juga mengenal lingkungan dan fasilitas yang mendukung penyelenggaraan motorsport.',
+    'Ketersediaan rute dan fasilitas kunjungan dapat berubah mengikuti kegiatan sirkuit. Karena itu, wisatawan perlu memeriksa jadwal serta informasi resmi sebelum berkunjung.',
   ],
+  facilityCards: [
+    { label: 'PRESS ROOM', mediaId: 'P07-CARD-PRESS' },
+    { label: 'BRIEFING ROOM', mediaId: 'P07-CARD-BRIEFING' },
+    { label: 'PODIUM', mediaId: 'P07-CARD-PODIUM' },
+    { label: 'RACE CONTROL', mediaId: 'P07-CARD-RACE-CONTROL' },
+  ],
+  trackTourMediaId: 'P07-CARD-TRACK-TOUR',
 }
 
-export const museumSection = {
+export const p08Museum = {
   id: 'museum',
   number: '08',
-  mediaId: 'S08-MUSEUM-INTERIOR',
-  side: 'left',
-  title: 'FERRARI MUSEUM MARANELLO: MENELUSURI WARISAN FERRARI',
+  title: 'FERRARI MUSEUM MARANELLO — MENELUSURI SEJARAH OTOMOTIF',
+  mediaId: 'P08-MUSEUM-MAIN',
   paragraphs: [
-    'Bagi penggemar Ferrari yang ingin mengenal lebih jauh perjalanan merek ini, Ferrari Museum di Maranello merupakan salah satu destinasi wisata yang menarik untuk dikunjungi.',
-    'Museum ini membawa pengunjung mengenal dunia Ferrari melalui koleksi kendaraan dan perjalanan sejarah yang menggambarkan perkembangan merek tersebut dari masa lalu hingga masa kini.',
-    'Di dalamnya, pengunjung dapat melihat berbagai mobil Ferrari yang memiliki peran penting dalam sejarah otomotif, termasuk mobil Formula 1, kendaraan Sport Prototype, kategori Grand Touring, serta model kendaraan jalan raya.',
-    'Tidak hanya menampilkan mobil sebagai koleksi, museum ini juga memberikan gambaran mengenai bagaimana Ferrari membangun identitasnya melalui dunia balap, desain, dan perkembangan teknologi otomotif.',
-    'Bagi para pencinta Ferrari, kunjungan ke Maranello memberikan kesempatan untuk melihat lebih dekat kendaraan-kendaraan yang selama ini mungkin hanya dikenal melalui layar televisi, majalah, atau ajang balap.',
+    'Selain mengunjungi sirkuit, pengalaman wisata otomotif di Italia juga dapat dilengkapi dengan mengunjungi museum kendaraan.',
+    'Salah satu destinasi yang menarik adalah Ferrari Museum di Maranello. Museum ini menghadirkan perjalanan sejarah Ferrari melalui berbagai koleksi kendaraan yang memperlihatkan perkembangan merek tersebut dari masa ke masa.',
+    'Di dalam museum, pengunjung dapat menemukan berbagai kendaraan yang memiliki peran penting dalam dunia otomotif, termasuk mobil balap Formula 1, kendaraan sport, dan mobil jalan raya.',
+    'Namun, daya tarik museum ini bukan hanya terletak pada jumlah kendaraan yang dipamerkan. Setiap koleksi juga memberikan gambaran mengenai bagaimana desain, teknologi, dan pengalaman balap ikut membentuk perkembangan sebuah merek otomotif.',
+    'Bagi pencinta kendaraan, museum ini menjadi kesempatan untuk melihat lebih dekat mobil-mobil yang mungkin selama ini hanya mereka kenal melalui layar televisi atau majalah.',
+    'Sementara itu, bagi pengunjung umum, museum ini tetap menawarkan pengalaman melihat perkembangan teknologi dan desain kendaraan melalui pameran yang dikemas secara visual.',
   ],
+  closing:
+    'Kunjungan ke museum menjadi cara lain untuk mengenal dunia otomotif Italia, tanpa harus berada di tengah lintasan balap.',
+  galleryMediaIds: ['P08-GALLERY-01', 'P08-GALLERY-02', 'P08-GALLERY-03'],
 }
 
-export const museumExpectSection = {
-  id: 'museum-expect',
+export const p09Brands = {
+  id: 'merek',
   number: '09',
-  mediaId: 'S09-MUSEUM-SCENE',
-  side: 'left',
-  title: 'APA YANG BISA DITEMUKAN DI DALAM FERRARI MUSEUM?',
+  title: 'LEBIH DARI SATU MEREK, LEBIH DARI SATU PENGALAMAN',
   intro:
-    'Pengalaman di Ferrari Museum tidak hanya berpusat pada melihat mobil yang dipajang. Museum ini juga menghadirkan berbagai bagian yang membantu pengunjung memahami perjalanan dan identitas Ferrari.',
-  lead: 'Beberapa hal yang menjadi daya tariknya antara lain:',
-  items: [
+    'Italia memiliki lebih banyak destinasi otomotif selain Ferrari Museum. Melalui kawasan Motor Valley, pengunjung juga dapat menemukan berbagai tempat yang berkaitan dengan merek kendaraan lainnya.',
+  cards: [
     {
-      title: 'Koleksi Mobil Bersejarah',
-      body: 'Pengunjung dapat melihat kendaraan yang memiliki peran penting dalam perjalanan Ferrari, mulai dari mobil balap hingga model kendaraan jalan raya yang dikenal luas.',
+      title: 'LAMBORGHINI MUSEUM',
+      text: 'Berada di Sant’Agata Bolognese dan menawarkan kesempatan untuk mengenal perjalanan serta koleksi kendaraan Lamborghini.',
+      mediaId: 'P09-CARD-LAMBORGHINI',
     },
     {
-      title: 'Formula 1 dan Sejarah Balap',
-      body: 'Bagian ini memperlihatkan hubungan Ferrari dengan dunia kompetisi melalui berbagai mobil balap dan pencapaian yang menjadi bagian dari sejarahnya.',
+      title: 'PAGANI MUSEUM',
+      text: 'Menampilkan dunia kendaraan Pagani yang dikenal melalui desain eksklusif dan perhatian terhadap detail.',
+      mediaId: 'P09-CARD-PAGANI',
     },
     {
-      title: 'Teknologi dan Inovasi',
-      body: 'Perkembangan Ferrari juga dapat dilihat melalui kendaraan dan elemen teknologi yang menunjukkan bagaimana desain dan teknologi terus berkembang dalam dunia otomotif.',
-    },
-    {
-      title: 'Pengalaman Interaktif',
-      body: 'Informasi pariwisata setempat juga mencantumkan pengalaman tambahan seperti simulator Formula 1, area foto, dan aktivitas simulasi penggantian ban. Ketersediaan aktivitas tersebut dapat berubah, sehingga pengunjung sebaiknya memeriksa informasi terbaru sebelum berkunjung.',
+      title: 'DUCATI MUSEUM',
+      text: 'Menjadi destinasi bagi pengunjung yang tertarik pada sejarah sepeda motor dan perjalanan Ducati dalam dunia balap.',
+      mediaId: 'P09-CARD-DUCATI',
     },
   ],
   closing:
-    'Bagi penggemar otomotif, museum ini memberikan pengalaman yang lebih dekat dengan sejarah Ferrari sekaligus kesempatan untuk mengenal berbagai model kendaraan secara langsung.',
+    'Destinasi-destinasi tersebut memperlihatkan bahwa Italia memiliki pengalaman wisata otomotif yang beragam. Pengunjung tidak harus memiliki satu merek favorit untuk menikmati perjalanan ini, karena setiap museum menawarkan cerita dan karakter yang berbeda.',
 }
 
-export const motorValleySection = {
-  id: 'motor-valley',
-  number: '10',
-  mediaId: 'S10-MOTOR-VALLEY-LAMBORGHINI',
-  side: 'right',
-  title: 'PERJALANAN OTOMOTIF ITALIA TIDAK BERHENTI DI FERRARI',
-  paragraphs: [
-    'Ferrari memang menjadi salah satu daya tarik utama, tetapi pengalaman otomotif di Italia masih memiliki banyak hal untuk dijelajahi.',
-    'Di kawasan Motor Valley, Emilia-Romagna, pengunjung juga dapat menemukan destinasi lain yang berkaitan dengan sejarah dan perkembangan otomotif Italia.',
-    'Beberapa di antaranya adalah Lamborghini Museum di Sant’Agata Bolognese, Pagani Museum di San Cesario sul Panaro, serta Ducati Museum di Bologna yang menghadirkan sisi lain dari dunia kendaraan bermotor.',
-    'Setiap tempat memiliki karakter dan koleksi tersendiri. Karena itu, kawasan Motor Valley dapat menjadi pilihan bagi wisatawan yang ingin memperluas perjalanan mereka setelah mengunjungi Ferrari Museum.',
-  ],
-  destinations: [
-    { name: 'Lamborghini Museum', place: 'Sant’Agata Bolognese', mediaId: 'S10-MOTOR-VALLEY-LAMBORGHINI' },
-    { name: 'Pagani Museum', place: 'San Cesario sul Panaro', mediaId: 'S10-MOTOR-VALLEY-PAGANI' },
-    { name: 'Ducati Museum', place: 'Bologna', mediaId: 'S10-MOTOR-VALLEY-DUCATI' },
-  ],
-}
-
-export const outroSection = {
+export const p10Outro = {
   id: 'outro',
-  number: '11',
-  mediaId: 'S11-OUTRO-MAIN',
-  side: 'left',
-  title: 'ITALIA, SEBUAH PERJALANAN BAGI MEREKA YANG MENCINTAI OTOMOTIF',
+  number: '10',
+  title: 'ITALIA, WHERE PASSION MEETS THE ROAD',
+  mediaId: 'P10-VIDEO-ROAD',
   paragraphs: [
-    'Italia menawarkan pengalaman wisata yang tidak hanya dapat dinikmati melalui keindahan tempat dan warisan budayanya, tetapi juga melalui dunia otomotif dan motorsport yang telah menjadi bagian dari identitasnya.',
-    'Semangat Ferrari dan para Tifosi memperlihatkan kuatnya hubungan antara sebuah merek dengan para penggemarnya. Monza memberikan kesempatan untuk mengenal salah satu sirkuit paling bersejarah dalam dunia balap. Sementara itu, Ferrari Museum Maranello membawa pengunjung lebih dekat dengan kendaraan dan perjalanan yang membentuk nama besar Ferrari.',
-    'Ketiga pengalaman tersebut memperlihatkan bahwa berwisata ke Italia dapat menjadi perjalanan yang istimewa bagi para pencinta otomotif.',
-    'Bukan hanya tentang melihat mobil yang menarik, tetapi juga mengenal cerita, sejarah, dan atmosfer yang membuat dunia otomotif Italia begitu dikenal.',
+    'Perjalanan kita di Italia memperlihatkan bahwa pariwisata dapat hadir dalam berbagai bentuk. Bukan hanya melalui keindahan alam, bangunan bersejarah, atau kuliner, tetapi juga melalui sesuatu yang menjadi bagian dari minat dan kecintaan seseorang.',
+    'Dari atmosfer Grand Prix Italia di Monza, pengalaman menjelajahi sirkuit legendaris, hingga koleksi kendaraan di Ferrari Museum dan berbagai destinasi Motor Valley, Italia menawarkan sudut pandang wisata yang berbeda bagi para pencinta otomotif.',
+    'Pada akhirnya, sebuah perjalanan tidak selalu harus mengikuti tujuan wisata yang paling populer. Terkadang, pengalaman terbaik justru ditemukan ketika seseorang mengunjungi tempat yang memiliki hubungan dengan hal yang benar-benar mereka sukai.',
   ],
-  closingLine: 'ITALIA — WHERE AUTOMOTIVE PASSION COMES TO LIFE.',
-  lapMarkers: ['Ferrari & Tifosi', 'Monza', 'Ferrari Museum'],
+  closing:
+    'Karena bagi sebagian orang, perjalanan terbaik bukan hanya tentang tempat yang dituju, tetapi juga tentang passion yang membawa mereka ke sana.',
 }
 
-export const references = {
-  intro:
-    'Gunakan sumber berikut sebagai referensi informasi yang mendukung materi:',
-  items: [
-    { label: 'Formula 1 — F1 Glossary: Tifosi', url: 'https://www.formula1.com/en/latest/article/f1-glossary-p-t.GBhLQtpeu9b8LrK5VM0F1' },
-    { label: 'Silverstone — Drive to Survive Season 6 Review', url: 'https://www.silverstone.co.uk/news/drive-survive-season-6-review' },
-    { label: 'Ferrari — Sejarah Ferrari dan 125 S', url: 'https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cos_ferrari_inizio_celebrazioni_70_anni_eng.pdf' },
-    { label: 'Autodromo Nazionale Monza — History', url: 'https://www.monzanet.it/en/history/' },
-    { label: 'Autodromo Nazionale Monza — Tour Experience', url: 'https://www.monzanet.it/en/monza-racetrack-circuit-experience/tour-experience/' },
-    { label: 'Autodromo Nazionale Monza — Circuit Experiences', url: 'https://www.monzanet.it/en/monza-racetrack-circuit-experience/' },
-    { label: 'Formula 1 — 2026 Italian Grand Prix Race Results', url: 'https://www.formula1.com/en/results/2026/races/1293/italy/race-result' },
-    { label: 'FIA — Kimi Antonelli Wins the 2026 Italian Grand Prix', url: 'https://api.fia.com/news/f1-antonelli-storms-19th-grid-take-sensational-home-win-monza-ahead-russell-and-verstappen' },
-    { label: 'Motor Valley — Ferrari Museum', url: 'https://www.motorvalley.it/en/members/museums/ferrari-museum/' },
-    { label: 'VisitModena — Ferrari Museum in Maranello', url: 'https://www.visitmodena.it/en/discover-modena/land-of-motors/the-places-of-engines/motors-ferrari-museum-in-maranello' },
-    { label: 'VisitModena — Enzo Ferrari Museum in Modena', url: 'https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-enzo-ferrari-museum' },
-    { label: 'Motor Valley — Museums and Collections', url: 'https://www.motorvalley.it/en/experiences/museum-visits/' },
-  ],
-}
+// Urutan 10 halaman. Halaman 02 tidak punya naskah karena AboutProject dipakai apa adanya.
+export const pageOrder = [
+  { key: 'opening', number: '01' },
+  { key: 'about', number: '02' },
+  { key: 'pariwisata', number: '03' },
+  { key: 'warisan', number: '04' },
+  { key: 'grand-prix', number: '05' },
+  { key: 'monza', number: '06' },
+  { key: 'monza-tour', number: '07' },
+  { key: 'museum', number: '08' },
+  { key: 'merek', number: '09' },
+  { key: 'outro', number: '10' },
+]

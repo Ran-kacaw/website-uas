@@ -3,16 +3,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Satu nilai kecepatan dipakai bersama semua scene: kecepatan dihitung dari scroll,
-// bukan dari masing-masing foto, supaya 11 loop tidak menghitung hal yang sama.
+// Satu nilai kecepatan dipakai bersama semua halaman: dihitung dari scroll,
+// bukan dari masing-masing foto, supaya tidak ada perhitungan berulang.
 const sharedSpeed = { value: 1 }
 const registeredLoops = new Set()
 let resetTimer = 0
 
-// Membuat loop zoom + geser 20 detik untuk satu scene foto.
-// Hanya berjalan saat scene terlihat, dan berhenti sendiri saat keluar layar.
-export function createScenePhotoLoop(sceneElement) {
-  const imageLayer = sceneElement.querySelector('.scene__image-layer')
+// Membuat loop zoom + geser 20 detik untuk satu latar halaman.
+// Hanya berjalan saat halaman terlihat, dan berhenti sendiri saat keluar layar.
+export function createScenePhotoLoop(pageElement) {
+  const imageLayer = pageElement.querySelector('.page__image-layer')
   if (!imageLayer) return null
 
   const mediaMatcher = gsap.matchMedia()
@@ -43,11 +43,8 @@ export function createScenePhotoLoop(sceneElement) {
 
   const loop = {
     timeline: null,
-    get isRunning() {
-      return Boolean(timeline && timeline.isActive())
-    },
     play() {
-      timeline && timeline.play()
+      if (timeline) timeline.play()
     },
     pause() {
       if (!timeline) return
@@ -59,7 +56,7 @@ export function createScenePhotoLoop(sceneElement) {
   registeredLoops.add(loop)
 
   const visibilityTrigger = ScrollTrigger.create({
-    trigger: sceneElement,
+    trigger: pageElement,
     start: 'top bottom',
     end: 'bottom top',
     onToggle: (self) => {
@@ -78,15 +75,15 @@ export function createScenePhotoLoop(sceneElement) {
   }
 }
 
-// Menghentikan loop dan mengembalikan kecepatannya ke 1x saat scene keluar layar.
-// Tanpa ini, scene yang masuk kembali membawa kecepatan dorongan yang sudah basi.
+// Menghentikan loop dan mengembalikan kecepatannya ke 1x saat halaman keluar layar.
+// Tanpa ini, halaman yang masuk kembali membawa kecepatan dorongan yang sudah basi.
 export function pauseSceneLoopAndResetSpeed(loop) {
   if (!loop) return
   loop.pause()
 }
 
 // Menghubungkan kecepatan scroll ke timeScale semua loop sekaligus.
-// Dipanggil sekali di App, bukan sekali per scene.
+// Dipanggil sekali di App, bukan sekali per halaman.
 export function connectScrollVelocityToSceneLoops() {
   const applySpeedToAllLoops = () => {
     registeredLoops.forEach((loop) => {

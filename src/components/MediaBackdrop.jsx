@@ -1,27 +1,41 @@
-import { getMediaById } from '../data/mediaManifest'
+import { getMediaById, getScrimStrength } from '../data/mediaManifest'
+import { MediaFrame } from './MediaFrame'
 import { MediaPlaceholder } from './MediaPlaceholder'
 
-// Latar foto satu scene: satu-satunya gambar di bagian itu (§10 aturan scene).
-// Selama manifest belum punya `src`, isinya kotak placeholder berlabel.
-export function MediaBackdrop({ mediaId, priority = false }) {
+// Latar satu halaman: foto penuh layar, video penuh layar, atau placeholder.
+// Lapisan dalam yang dianimasikan (zoom / parallax); pembungkus sticky tidak disentuh.
+// Label placeholder diletakkan DI LUAR lapisan zoom supaya tidak ikut tergeser keluar layar.
+export function MediaBackdrop({ mediaId, side = 'left', priority = false }) {
   const media = getMediaById(mediaId)
-  if (!media) return null
+  const scrimStrength = getScrimStrength(mediaId)
+  const hasSource = Boolean(media && (media.posterSrc || media.src))
 
   return (
-    <div className="scene__media">
-      <div className="scene__image-layer">
-        {media.src ? (
-          <img
-            src={media.src}
-            alt={media.description}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={priority ? 'high' : 'auto'}
+    <>
+      <div className="page__media">
+        <div className="page__image-layer">
+          <MediaFrame
+            mediaId={mediaId}
+            layout="cover"
+            priority={priority}
+            withPlaceholder={hasSource}
+            className="page__media-inner"
           />
-        ) : (
-          <MediaPlaceholder media={media} layout="cover" />
-        )}
+        </div>
       </div>
-    </div>
+
+      {!hasSource ? (
+        <div className="page__media-label">
+          <MediaPlaceholder media={media} layout="cover" />
+        </div>
+      ) : null}
+
+      <div
+        className={`page__scrim page__scrim--${side} ${
+          scrimStrength === 'strong' ? 'page__scrim--strong' : ''
+        }`.trim()}
+        aria-hidden="true"
+      />
+    </>
   )
 }

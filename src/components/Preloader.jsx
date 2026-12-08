@@ -41,7 +41,7 @@ export function Preloader({ brands, onFinished, onSkip, rootRef }) {
 // Mengambil satu kali selesai memuat: huruf siap + gambar Hero (atau placeholder) siap.
 export function createHeroReadyPromise() {
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve()
-  const heroImage = document.querySelector('#hero .scene__media img')
+  const heroImage = document.querySelector('#opening .page__media img')
 
   const imageReady = heroImage
     ? heroImage.decode
