@@ -57,17 +57,25 @@ function markPreloaderAsSeen() {
 const initialPage = { number: '01', surface: 'dark' }
 
 // Kerangka kecil untuk menempatkan stiker dekoratif pada posisi tertentu.
-function Sticker({ children, top, left, right, bottom, size = 'lg', tone = '', float = false }) {
-  return (
-    <div
-      className={`sticker sticker--${size} ${tone}`.trim()}
-      style={{ top, left, right, bottom }}
-      {...(float ? { 'data-sticker-float': '' } : {})}
-      aria-hidden="true"
-    >
-      {children}
-    </div>
-  )
+// Meneruskan data attributes untuk animateStickers: float, draw, flag, needle.
+function Sticker({ children, top, left, right, bottom, size = 'lg', tone = '', float = false, drawId, flag = false, needle = false }) {
+  const props = {
+    className: `sticker sticker--${size} ${tone}`.trim(),
+    style: { top, left, right, bottom },
+    'data-sticker-float': float ? '' : undefined,
+    'data-sticker-draw': drawId,
+    'data-sticker-flag': flag ? '' : undefined,
+    'data-meter-needle': needle ? '' : undefined,
+    ariaHidden: true,
+  }
+  // Filter undefined
+  const cleanProps = Object.fromEntries(Object.entries(props).filter(([_, v]) => v !== undefined))
+  // aria-hidden must be kebab-case for DOM
+  if (cleanProps.ariaHidden !== undefined) {
+    cleanProps['aria-hidden'] = cleanProps.ariaHidden
+    delete cleanProps.ariaHidden
+  }
+  return <div {...cleanProps}>{children}</div>
 }
 
 export default function App() {
@@ -181,7 +189,7 @@ export default function App() {
           data-surface="light"
           aria-labelledby="pariwisata-title"
         >
-          <Sticker top="4%" right="4%" size="lg" tone="sticker--ink" float>
+          <Sticker top="4%" right="4%" size="lg" tone="sticker--ink" float flag drawId="flag-ribbon">
             <FlagRibbon />
           </Sticker>
 
@@ -271,14 +279,21 @@ export default function App() {
                 ratio="tall"
                 variant="plain"
                 caption="Maranello"
-                style={{ top: '15vh', right: '5vw' }}
+                style={{ top: '8vh', right: '3vw' }}
               />
               <Card
                 mediaId={p04Heritage.cardMediaIds[1]}
                 ratio="land"
                 variant="wide"
                 caption="Motor Valley"
-                style={{ top: '58vh', right: '16vw' }}
+                style={{ top: '62vh', right: '18vw', transform: 'rotate(-2deg)' }}
+              />
+              <Card
+                mediaId="P04-CARD-PADDOCK"
+                ratio="tall"
+                variant="plain"
+                caption="Paddock"
+                style={{ top: '35vh', left: '4vw', transform: 'rotate(1.5deg)' }}
               />
             </>
           }
@@ -299,10 +314,10 @@ export default function App() {
             </div>
           ))}
 
-          <Sticker top="7%" right="27%" size="lg" tone="sticker--accent">
+          <Sticker top="7%" right="27%" size="lg" tone="sticker--accent" needle>
             <Speedometer />
           </Sticker>
-          <Sticker bottom="5%" right="38%" size="xl" tone="">
+          <Sticker bottom="5%" right="38%" size="xl" tone="" drawId="racing-line">
             <RacingLine />
           </Sticker>
         </PageScene>
@@ -329,7 +344,7 @@ export default function App() {
             <ReadingBlock key={paragraph} text={paragraph} />
           ))}
 
-          <Sticker bottom="9%" left="7%" size="md" tone="sticker--accent" float>
+          <Sticker bottom="9%" left="7%" size="md" tone="sticker--accent" float drawId="gp-ticket">
             <GpTicket />
           </Sticker>
         </PageScene>
@@ -370,7 +385,7 @@ export default function App() {
             <p>{p06Monza.imolaNote}</p>
           </div>
 
-          <Sticker bottom="3%" right="31%" size="xl" tone="sticker--accent">
+          <Sticker bottom="3%" right="31%" size="xl" tone="sticker--accent" drawId="monza-track">
             <MonzaTrack />
           </Sticker>
         </PageScene>
@@ -443,7 +458,7 @@ export default function App() {
             </div>
           </div>
 
-          <Sticker top="3%" right="2%" size="md" tone="sticker--ink" float>
+          <Sticker top="3%" right="2%" size="md" tone="sticker--ink" float needle>
             <Speedometer />
           </Sticker>
         </section>
@@ -531,7 +546,7 @@ export default function App() {
             </div>
           </div>
 
-          <Sticker bottom="3%" left="1%" size="xl" tone="sticker--ink">
+          <Sticker bottom="3%" left="1%" size="xl" tone="sticker--ink" drawId="motor-valley-map">
             <MotorValleyMap />
           </Sticker>
         </section>
@@ -551,10 +566,10 @@ export default function App() {
             {p10Outro.closing}
           </p>
 
-          <Sticker bottom="5%" right="3%" size="xl" tone="">
+          <Sticker bottom="5%" right="3%" size="xl" tone="" drawId="car-silhouette">
             <CarSilhouette />
           </Sticker>
-          <Sticker bottom="15%" right="33%" size="md" tone="sticker--accent" float>
+          <Sticker bottom="15%" right="33%" size="md" tone="sticker--accent" float needle>
             <RaceNumber value="1" />
           </Sticker>
         </PageScene>
