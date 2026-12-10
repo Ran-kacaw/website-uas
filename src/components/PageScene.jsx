@@ -13,6 +13,7 @@ export function PageScene({
   lead,
   children,
   cards,
+  cardsLayout = 'float',
   stickers,
   after,
   priority = false,
@@ -54,7 +55,13 @@ export function PageScene({
       </div>
 
       {after ? <div className="page__after">{after}</div> : null}
-      {cards ? <div className="page__cards">{cards}</div> : null}
+      {cards ? (
+        <div
+          className={`page__cards ${cardsLayout === 'stack' ? 'page__cards--stack' : ''}`.trim()}
+        >
+          {cards}
+        </div>
+      ) : null}
       {stickers}
     </section>
   )

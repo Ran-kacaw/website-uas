@@ -1,16 +1,16 @@
 // Data identitas proyek dari §5A. Tidak ada judul, subjudul, atau paragraf naratif.
 
 export const university = 'Universitas Islam Kebangsaan Indonesia (UNIKI)'
+export const faculty = 'Komputer dan Multimedia'
+export const studyProgram = 'Informatika'
+export const groupName = 'Kelompok 6'
 
-export const academicRows = [
-  { label: 'Universitas', value: 'Universitas Islam Kebangsaan Indonesia (UNIKI)' },
-  { label: 'Fakultas', value: 'Komputer dan Multimedia' },
-  { label: 'Program Studi', value: 'Informatika' },
+// Tepi atas bingkai: semester, unit/kelas, dosen pengampu, mata kuliah.
+export const academicTop = [
   { label: 'Semester', value: '3' },
   { label: 'Kelas', value: 'Unit B' },
-  { label: 'Mata Kuliah', value: 'Technopreneurship' },
   { label: 'Dosen Pengampu', value: 'Juanda, M.M.' },
-  { label: 'Kelompok', value: 'Kelompok 6' },
+  { label: 'Mata Kuliah', value: 'Technopreneurship' },
 ]
 
 export const members = [

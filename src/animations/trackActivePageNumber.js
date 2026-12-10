@@ -37,28 +37,33 @@ export function trackActivePageNumber({ pages, onPageChange, fillElement }) {
 }
 
 // Kartu gambar masuk dengan tirai dan naik sedikit saat menyentuh viewport.
-// Dipakai di semua card: fun fact, fasilitas, destinasi, galeri.
+// Dipakai di semua card: fun fact, fasilitas, destinasi, galeri, kotak foto halaman 3.
+// Satu trigger per kartu, mengikuti scroll, selesai sebelum kartu melewati garis 50% layar.
 export function revealCardsOnScroll(rootElement) {
   const cards = gsap.utils.toArray('[data-reveal-card]', rootElement)
   if (!cards.length) return () => {}
 
-  const batchTriggers = ScrollTrigger.batch(cards, {
-    start: 'top 88%',
-    once: true,
-    onEnter: (batch) =>
-      gsap.fromTo(
-        batch,
-        { autoAlpha: 0, y: 34, clipPath: 'inset(0% 0% 100% 0%)' },
-        {
-          autoAlpha: 1,
-          y: 0,
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.9,
-          ease: 'power3.out',
-          stagger: 0.09,
-        }
-      ),
-  })
+  const tweens = cards.map((card) =>
+    gsap.fromTo(
+      card,
+      { y: 34, clipPath: 'inset(0% 0% 100% 0%)' },
+      {
+        y: 0,
+        clipPath: 'inset(0% 0% 0% 0%)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 94%',
+          end: 'top 62%',
+          scrub: true,
+        },
+      }
+    )
+  )
 
-  return () => batchTriggers.forEach((trigger) => trigger.kill())
+  return () =>
+    tweens.forEach((tween) => {
+      if (tween.scrollTrigger) tween.scrollTrigger.kill()
+      tween.kill()
+    })
 }

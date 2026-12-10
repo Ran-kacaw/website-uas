@@ -8,6 +8,9 @@ import { Card } from './components/Card'
 import { ReadingBlock } from './components/ReadingBlock'
 import { AboutProject } from './components/AboutProject'
 import { MediaFrame } from './components/MediaFrame'
+import { PhotoMosaic } from './components/PhotoMosaic'
+import { BottomScrim } from './components/BottomScrim'
+import { SpeedometerGauge } from './components/stickers/SpeedometerGauge'
 import {
   CarSilhouette,
   FlagRibbon,
@@ -57,10 +60,10 @@ function markPreloaderAsSeen() {
 const initialPage = { number: '01', surface: 'dark' }
 
 // Kerangka kecil untuk menempatkan stiker dekoratif pada posisi tertentu.
-function Sticker({ children, top, left, right, bottom, size = 'lg', tone = '', float = false }) {
+function Sticker({ children, top, left, right, bottom, size = 'lg', tone = '', float = false, className = '' }) {
   return (
     <div
-      className={`sticker sticker--${size} ${tone}`.trim()}
+      className={`sticker sticker--${size} ${tone} ${className}`.trim()}
       style={{ top, left, right, bottom }}
       {...(float ? { 'data-sticker-float': '' } : {})}
       aria-hidden="true"
@@ -147,6 +150,8 @@ export default function App() {
         fillRef={indicatorFillRef}
       />
 
+      <BottomScrim />
+
       {showPreloader ? (
         <Preloader
           brands={preloaderBrands}
@@ -181,7 +186,7 @@ export default function App() {
           data-surface="light"
           aria-labelledby="pariwisata-title"
         >
-          <Sticker top="4%" right="4%" size="lg" tone="sticker--ink" float>
+          <Sticker top="4%" right="4%" size="lg" tone="sticker--ink" float className="sticker--p03-flag">
             <FlagRibbon />
           </Sticker>
 
@@ -197,40 +202,50 @@ export default function App() {
             </div>
           </div>
 
-          <div className="ed-grid">
-            <div className="g-1-6 stack">
-              {p03Tourism.paragraphs.map((paragraph) => (
-                <ReadingBlock key={paragraph} text={paragraph} />
-              ))}
-            </div>
+          <div className="ed-grid p03__body">
+            {/* Kolom teks — semua naskah halaman ini, tidak diubah */}
+            <div className="g-1-6 p03__text">
+              <div className="stack">
+                {p03Tourism.paragraphs.map((paragraph) => (
+                  <ReadingBlock key={paragraph} text={paragraph} />
+                ))}
+              </div>
 
-            <div className="g-8-12">
-              <div className="card card--paper card--cinema" data-reveal-card>
-                <div className="card__media">
-                  <MediaFrame mediaId="P03-TOURISM-MAIN" layout="card" className="h-full w-full" />
+              <div className="editorial__section">
+                <h3
+                  className="display display--page"
+                  style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2.1rem)' }}
+                >
+                  {p03Tourism.subsection.title}
+                </h3>
+                <div className="stack" style={{ marginTop: 18 }}>
+                  {p03Tourism.subsection.paragraphs.map((paragraph) => (
+                    <ReadingBlock key={paragraph} text={paragraph} />
+                  ))}
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div className="ed-grid editorial__section">
-            <div className="g-1-6 stack">
-              <h3
-                className="display display--page"
-                style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2.1rem)' }}
-              >
-                {p03Tourism.subsection.title}
-              </h3>
-              {p03Tourism.subsection.paragraphs.map((paragraph) => (
-                <ReadingBlock key={paragraph} text={paragraph} />
-              ))}
+              <div className="editorial__section">
+                <div className="stack">
+                  {p03Tourism.transition.paragraphs.map((paragraph) => (
+                    <ReadingBlock key={paragraph} text={paragraph} />
+                  ))}
+                </div>
+                <div className="rule-accent" style={{ marginTop: 30 }} aria-hidden="true" />
+                <p className="display display--closing">{p03Tourism.transition.closing}</p>
+              </div>
             </div>
 
-            <div className="g-8-12" style={{ display: 'grid', gap: 18 }}>
+            {/* Kolom foto — dua kartu destinasi lalu tujuh kotak placeholder, disebar penuh */}
+            <div className="g-7-12 p03__rail">
               {p03Tourism.destinationCards.map((destination, index) => (
                 <div
                   key={destination.mediaId}
-                  style={{ width: index === 1 ? '78%' : '100%', marginLeft: index === 1 ? 'auto' : 0 }}
+                  className="p03__rail-item"
+                  style={{
+                    width: index === 0 ? '50%' : '44%',
+                    alignSelf: index === 0 ? 'flex-start' : 'flex-end',
+                  }}
                 >
                   <Card
                     mediaId={destination.mediaId}
@@ -241,18 +256,7 @@ export default function App() {
                   />
                 </div>
               ))}
-            </div>
-          </div>
-
-          <div className="ed-grid editorial__section">
-            <div className="g-1-6 stack">
-              {p03Tourism.transition.paragraphs.map((paragraph) => (
-                <ReadingBlock key={paragraph} text={paragraph} />
-              ))}
-            </div>
-            <div className="g-7-12" style={{ alignSelf: 'end' }}>
-              <div className="rule-accent" aria-hidden="true" />
-              <p className="display display--closing">{p03Tourism.transition.closing}</p>
+              <PhotoMosaic />
             </div>
           </div>
         </section>
@@ -299,8 +303,8 @@ export default function App() {
             </div>
           ))}
 
-          <Sticker top="7%" right="27%" size="lg" tone="sticker--accent">
-            <Speedometer />
+          <Sticker top="13vh" right="29%" size="dial" tone="sticker--gauge" className="sticker--dial-wrap">
+            <SpeedometerGauge />
           </Sticker>
           <Sticker bottom="5%" right="38%" size="xl" tone="">
             <RacingLine />
@@ -341,6 +345,7 @@ export default function App() {
           title={p06Monza.title}
           mediaId={p06Monza.mediaId}
           side="left"
+          cardsLayout="stack"
           cards={
             <>
               <Card
@@ -349,7 +354,6 @@ export default function App() {
                 title={p06Monza.funFacts[0].title}
                 text={p06Monza.funFacts[0].text}
                 ratio="land"
-                style={{ top: '8vh', right: '4vw' }}
               />
               <Card
                 mediaId={p06Monza.funFacts[1].mediaId}
@@ -357,7 +361,6 @@ export default function App() {
                 title={p06Monza.funFacts[1].title}
                 text={p06Monza.funFacts[1].text}
                 ratio="land"
-                style={{ top: '52vh', right: '13vw' }}
               />
             </>
           }
@@ -370,7 +373,7 @@ export default function App() {
             <p>{p06Monza.imolaNote}</p>
           </div>
 
-          <Sticker bottom="3%" right="31%" size="xl" tone="sticker--accent">
+          <Sticker bottom="4%" right="33%" size="map" tone="sticker--track">
             <MonzaTrack />
           </Sticker>
         </PageScene>

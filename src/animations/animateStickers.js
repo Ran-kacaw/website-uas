@@ -34,9 +34,8 @@ export function animateStickers(rootElement) {
         { drawSVG: '0%' },
         {
           drawSVG: '100%',
-          duration: 1.7,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: path, start: 'top 92%', once: true },
+          ease: 'none',
+          scrollTrigger: { trigger: path, start: 'top 92%', end: 'top 55%', scrub: true },
         }
       )
     )

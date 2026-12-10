@@ -1,9 +1,12 @@
 // Daftar teknologi dan AI yang dipakai, beserta jalur file logo resmi.
 // File logo diletakkan manual di public/logos/tools/. Yang tidak ada menjadi chip placeholder.
 
-export const technologyTools = [
+export const languageTools = [
   { name: 'React', src: '/logos/tools/react.svg' },
   { name: 'Tailwind CSS', src: '/logos/tools/tailwindcss.svg' },
+]
+
+export const libraryTools = [
   { name: 'GSAP', src: '/logos/tools/gsap.svg' },
   { name: 'Motion', src: '/logos/tools/motion.svg' },
   { name: 'Lenis', src: '/logos/tools/lenis.svg' },
@@ -14,8 +17,9 @@ export const aiTools = [
   { name: 'DeepSeek V4.1 Flash', src: '/logos/tools/deepseek.svg' },
 ]
 
-export const technologyLabel = 'Teknologi yang Digunakan'
-export const aiToolsLabel = 'AI Tools yang Digunakan'
+export const languageToolsLabel = 'Language tools'
+export const libraryToolsLabel = 'Library tools'
+export const aiToolsLabel = 'AI tools'
 
 // Logo brand untuk layar pembuka. Hanya file resmi; yang tidak ada menjadi chip nama.
 export const preloaderBrands = [

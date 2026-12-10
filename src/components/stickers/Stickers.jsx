@@ -1,5 +1,10 @@
 // Stiker dekoratif: semua digambar sendiri dengan SVG, bukan aset eksternal.
 // Fungsinya pemanis visual, tidak menggantikan informasi. Semuanya aria-hidden.
+import { useRef } from 'react'
+import { MONZA_VIEWBOX, monzaSectors, monzaTrackPath } from '../../data/monzaTrack'
+
+// Warna sektor gaya siaran F1: sektor 1 merah, sektor 2 biru, sektor 3 kuning.
+const SECTOR_COLORS = ['#ce2318', '#2f6fd0', '#e8b52b']
 
 export function CarSilhouette({ className = '' }) {
   return (
@@ -147,24 +152,46 @@ export function MotorValleyMap({ className = '' }) {
   )
 }
 
+// Peta sirkuit Monza yang sebenarnya: geometri dari data OpenStreetMap (5.793 m),
+// dipecah tiga sektor. Lima titik kecil berjalan mengelilingi lintasan lewat MotionPath.
 export function MonzaTrack({ className = '' }) {
+  const trackPathRef = useRef(null)
+
   return (
-    <svg className={className} viewBox="0 0 240 200" fill="none" aria-hidden="true" focusable="false">
-      <path
-        data-sticker-draw="monza-track"
-        d="M52 168c-22-20-14-52 8-60 24-9 34 12 54 6 18-6 18-30 40-34 26-4 46 16 44 40-2 26-28 40-54 36-24-4-30-20-50-16-18 4-24 18-42 28Z"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M96 150c-10-2-16-8-18-16"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        opacity="0.5"
-      />
+    <svg
+      className={className}
+      viewBox={MONZA_VIEWBOX}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      data-monza-track
+    >
+      {monzaSectors.map((pathData, index) => (
+        <path
+          key={index}
+          d={pathData}
+          stroke={SECTOR_COLORS[index]}
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          data-track-sector={index}
+        />
+      ))}
+
+      {/* jalur tak terlihat yang dipakai MotionPath sebagai rel titik berjalan */}
+      <path ref={trackPathRef} d={monzaTrackPath} fill="none" stroke="none" data-track-path />
+
+      {[0, 1, 2, 3, 4].map((index) => (
+        <circle
+          key={index}
+          className="track-dot"
+          r="5.5"
+          fill="#f7f1e6"
+          stroke="#0a0908"
+          strokeWidth="1.4"
+          data-track-dot={index}
+        />
+      ))}
     </svg>
   )
 }

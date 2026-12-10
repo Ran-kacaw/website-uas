@@ -3,8 +3,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Membuka media halaman dengan tirai clip-path dari bawah, sekali per halaman.
+// Membuka media halaman dengan tirai clip-path dari bawah.
 // Dipasang pada pembungkus media, bukan pada lapisan yang dipegang loop zoom.
+// Mengikuti scroll dan selesai sebelum bagiannya melewati garis 50% layar.
 export function revealMediaWithClipPath(target) {
   const mediaElements = gsap.utils.toArray(target)
   if (!mediaElements.length) return () => {}
@@ -15,9 +16,13 @@ export function revealMediaWithClipPath(target) {
       { clipPath: 'inset(100% 0% 0% 0%)' },
       {
         clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1.15,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: mediaElement, start: 'top 92%', once: true },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: mediaElement,
+          start: 'top 95%',
+          end: 'top 55%',
+          scrub: true,
+        },
       }
     )
   )

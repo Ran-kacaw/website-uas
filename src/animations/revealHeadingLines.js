@@ -4,10 +4,11 @@ import { SplitText } from 'gsap/SplitText'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
-// Membuka judul baris demi baris dari balik garis potong, sekali per judul.
-// Dipakai di Hero dan semua judul bagian.
+// Membuka judul baris demi baris dari balik garis potong.
+// Dipakai di Hero dan semua judul bagian. Geraknya mengikuti scroll (scrub) dan
+// sudah selesai sebelum bagiannya melewati garis 50% tinggi layar.
 export function revealHeadingLines(target, options = {}) {
-  const { start = 'top 84%', delay = 0 } = options
+  const { start = 'top 92%', end = 'top 58%' } = options
   const headingElements = gsap.utils.toArray(target)
   if (!headingElements.length) return () => {}
 
@@ -20,14 +21,13 @@ export function revealHeadingLines(target, options = {}) {
       onSplit: (self) =>
         gsap.from(self.lines, {
           yPercent: 105,
-          duration: 0.95,
-          delay,
-          ease: 'power3.out',
-          stagger: 0.075,
+          ease: 'power2.out',
+          stagger: 0.06,
           scrollTrigger: {
             trigger: headingElement,
             start,
-            once: true,
+            end,
+            scrub: true,
           },
         }),
     })
