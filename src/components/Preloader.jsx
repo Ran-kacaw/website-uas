@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 
-// Layar pembuka (§6): bendera 24 potong, angka persentase, nama brand, tombol Skip.
-// Semua gerakannya dipegang GSAP lewat playFlagPreloaderTimeline.
-export function Preloader({ brands, onFinished, onSkip, rootRef }) {
+// Layar pembuka (§6): bendera 24 potong, angka persentase, garis kemajuan, nama brand.
+// Semua gerakannya dipegang GSAP lewat playFlagPreloaderTimeline. Tidak ada tombol lewati;
+// rangkaiannya selesai sendiri dalam 3 detik.
+export function Preloader({ brands, onFinished, rootRef }) {
   const slices = Array.from({ length: 24 }).map((_, index) => {
     const color = index < 8 ? 'green' : index < 16 ? 'white' : 'red'
     return <span className="preloader__slice" data-color={color} key={index} />
@@ -19,6 +20,10 @@ export function Preloader({ brands, onFinished, onSkip, rootRef }) {
           <span data-preloader-counter>0%</span>
         </p>
 
+        <div className="preloader__line" aria-hidden="true">
+          <span data-preloader-line />
+        </div>
+
         <ul className="preloader__brands" aria-hidden="true">
           {brands.map((brand) => (
             <li className="preloader__brand" data-appears-at={brand.appearsAt} key={brand.name}>
@@ -30,9 +35,6 @@ export function Preloader({ brands, onFinished, onSkip, rootRef }) {
 
       <div className="preloader__footer">
         <span className="preloader__note">ITALIA</span>
-        <button type="button" className="preloader__skip" onClick={onSkip}>
-          Skip
-        </button>
       </div>
     </div>
   )

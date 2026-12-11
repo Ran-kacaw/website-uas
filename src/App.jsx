@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 
 import { Preloader, createHeroReadyPromise } from './components/Preloader'
@@ -10,6 +10,7 @@ import { AboutProject } from './components/AboutProject'
 import { MediaFrame } from './components/MediaFrame'
 import { PhotoMosaic } from './components/PhotoMosaic'
 import { BottomScrim } from './components/BottomScrim'
+import { RacingRail } from './components/RacingRail'
 import { SpeedometerGauge } from './components/stickers/SpeedometerGauge'
 import {
   CarSilhouette,
@@ -82,7 +83,6 @@ export default function App() {
 
   const lenisRef = useRef(null)
   const preloaderRootRef = useRef(null)
-  const preloaderTimelineRef = useRef(null)
   const indicatorFillRef = useRef(null)
 
   useEffect(() => {
@@ -125,6 +125,7 @@ export default function App() {
   useEffect(() => {
     if (!showPreloader || !preloaderRootRef.current) return undefined
 
+    // Preloader menghapus dirinya sendiri lewat onFinished; tidak ada tombol lewati.
     const timelineController = playFlagPreloaderTimeline({
       root: preloaderRootRef.current,
       readyPromise: createHeroReadyPromise(),
@@ -134,13 +135,8 @@ export default function App() {
       },
     })
 
-    preloaderTimelineRef.current = timelineController
     return () => timelineController.destroy()
   }, [showPreloader])
-
-  const finishPreloaderNow = useCallback(() => {
-    if (preloaderTimelineRef.current) preloaderTimelineRef.current.finishNow()
-  }, [])
 
   return (
     <MotionConfig reducedMotion={motionEnabled ? 'user' : 'always'}>
@@ -151,12 +147,12 @@ export default function App() {
       />
 
       <BottomScrim />
+      <RacingRail />
 
       {showPreloader ? (
         <Preloader
           brands={preloaderBrands}
           rootRef={preloaderRootRef}
-          onSkip={finishPreloaderNow}
           onFinished={() => setShowPreloader(false)}
         />
       ) : null}
@@ -236,26 +232,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Kolom foto — dua kartu destinasi lalu tujuh kotak placeholder, disebar penuh */}
+            {/* Kolom foto — tujuh kotak foto, disebar penuh dari atas ke bawah */}
             <div className="g-7-12 p03__rail">
-              {p03Tourism.destinationCards.map((destination, index) => (
-                <div
-                  key={destination.mediaId}
-                  className="p03__rail-item"
-                  style={{
-                    width: index === 0 ? '50%' : '44%',
-                    alignSelf: index === 0 ? 'flex-start' : 'flex-end',
-                  }}
-                >
-                  <Card
-                    mediaId={destination.mediaId}
-                    caption={destination.caption}
-                    tone="paper"
-                    ratio="land"
-                    variant="plain"
-                  />
-                </div>
-              ))}
               <PhotoMosaic />
             </div>
           </div>
@@ -374,7 +352,9 @@ export default function App() {
           </div>
 
           <Sticker bottom="4%" right="33%" size="map" tone="sticker--track">
-            <MonzaTrack />
+            <div className="monza-rotate">
+              <MonzaTrack />
+            </div>
           </Sticker>
         </PageScene>
 

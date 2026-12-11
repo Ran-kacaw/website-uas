@@ -2,19 +2,17 @@
 // File logo diletakkan manual di public/logos/tools/. Yang tidak ada menjadi chip placeholder.
 
 export const languageTools = [
-  { name: 'React', src: '/logos/tools/react.svg' },
-  { name: 'Tailwind CSS', src: '/logos/tools/tailwindcss.svg' },
+  { name: 'React', src: '/logos/tools/react.jpg' },
+  { name: 'Tailwind CSS', src: '/logos/tools/tailwindcss.jpg' },
 ]
 
-export const libraryTools = [
-  { name: 'GSAP', src: '/logos/tools/gsap.svg' },
-  { name: 'Motion', src: '/logos/tools/motion.svg' },
-  { name: 'Lenis', src: '/logos/tools/lenis.svg' },
-]
+// Library sengaja tanpa ikon: tidak ada file ikonnya, dan kotaknya memang dibuat
+// sebagai daftar nama saja supaya tidak ada kotak ikon kosong.
+export const libraryTools = [{ name: 'GSAP' }, { name: 'Motion' }, { name: 'Lenis' }]
 
 export const aiTools = [
-  { name: 'Hermes Agent', src: '/logos/tools/hermes-agent.svg' },
-  { name: 'DeepSeek V4.1 Flash', src: '/logos/tools/deepseek.svg' },
+  { name: 'Hermes Agent', src: '/logos/tools/hermes.png' },
+  { name: 'DeepSeek V4.1 Flash', src: '/logos/tools/deepseek.webp' },
 ]
 
 export const languageToolsLabel = 'Language tools'

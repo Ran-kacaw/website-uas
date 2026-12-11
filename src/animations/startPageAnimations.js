@@ -11,6 +11,7 @@ import { animateGaugeNeedle } from './animateGaugeNeedle'
 import { animateMonzaDots } from './animateMonzaDots'
 import { createSectionTransitions } from './createSectionTransitions'
 import { revealBottomScrim } from './revealBottomScrim'
+import { revealRacingRail } from './revealRacingRail'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -38,6 +39,9 @@ export function startPageAnimations({ root = document, onPageChange, pageFillEle
   cleanups.push(createSectionTransitions(pages))
   cleanups.push(
     revealBottomScrim(root.querySelector('[data-bottom-scrim]'), root.querySelector('#pariwisata'))
+  )
+  cleanups.push(
+    revealRacingRail(root.querySelector('[data-racing-rail]'), root.querySelector('#about'))
   )
 
   cleanups.push(

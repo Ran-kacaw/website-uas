@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { getMediaById } from '../data/mediaManifest'
 import { MediaPlaceholder } from './MediaPlaceholder'
 
@@ -11,9 +12,51 @@ function prefersReducedMotion() {
 
 export function MediaFrame({ mediaId, layout = 'card', priority = false, className = '', withPlaceholder = true }) {
   const media = getMediaById(mediaId)
+  const videoRef = useRef(null)
+  const isVideo = Boolean(media && media.type === 'video' && media.videoSrc)
+
+  // Video latar harus benar-benar senyap: atribut `muted` saja tidak cukup karena
+  // properti elemen bisa kembali ke nilai file. Jadi dikunci lewat ref, dan dikunci
+  // ulang setiap kali metadata dimuat atau video mulai diputar.
+  useEffect(() => {
+    const element = videoRef.current
+    if (!element) return undefined
+    const silence = () => {
+      element.muted = true
+      element.defaultMuted = true
+      element.volume = 0
+    }
+    silence()
+    const events = ['loadedmetadata', 'canplay', 'play', 'volumechange']
+    events.forEach((name) => element.addEventListener(name, silence))
+
+    // Video yang keluar layar dihentikan supaya tidak memutar frame tak terlihat.
+    let observer = null
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry) return
+          if (entry.isIntersecting) {
+            silence()
+            const playing = element.play()
+            if (playing && playing.catch) playing.catch(() => {})
+          } else {
+            element.pause()
+          }
+        },
+        { rootMargin: '10% 0px' }
+      )
+      observer.observe(element)
+    }
+
+    return () => {
+      events.forEach((name) => element.removeEventListener(name, silence))
+      if (observer) observer.disconnect()
+    }
+  }, [isVideo, media && media.videoSrc])
+
   if (!media) return null
 
-  const isVideo = media.type === 'video'
   const posterSource = media.posterSrc || media.src
 
   return (
@@ -26,19 +69,21 @@ export function MediaFrame({ mediaId, layout = 'card', priority = false, classNa
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
         />
-      ) : withPlaceholder ? (
+      ) : withPlaceholder && !isVideo ? (
         <MediaPlaceholder media={media} layout={layout} />
       ) : null}
 
-      {/* TODO: VIDEO BACKGROUND — REPLACE WITH FINAL VIDEO ASSET */}
-      {isVideo && media.videoSrc ? (
+      {isVideo ? (
         <video
+          ref={videoRef}
           src={media.videoSrc}
           poster={posterSource || undefined}
           muted
           loop
           playsInline
-          preload="metadata"
+          disablePictureInPicture
+          controls={false}
+          preload="auto"
           autoPlay={!prefersReducedMotion()}
           aria-hidden="true"
           tabIndex={-1}

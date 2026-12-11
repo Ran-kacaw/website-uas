@@ -13,7 +13,7 @@ export const photoMosaic = [
     ratio: '1 / 1',
     width: '46%',
     align: 'start',
-    src: '',
+    src: '/media/pic-01.jpg',
   },
   {
     id: 'PIC-02',
@@ -23,7 +23,7 @@ export const photoMosaic = [
     ratio: '3 / 4',
     width: '36%',
     align: 'end',
-    src: '',
+    src: '/media/pic-02.jpg',
   },
   {
     id: 'PIC-03',
@@ -33,7 +33,7 @@ export const photoMosaic = [
     ratio: '3 / 4',
     width: '40%',
     align: 'start',
-    src: '',
+    src: '/media/pic-03.jpg',
   },
   {
     id: 'PIC-04',
@@ -43,7 +43,7 @@ export const photoMosaic = [
     ratio: '16 / 9',
     width: '54%',
     align: 'start',
-    src: '',
+    src: '/media/pic-04.jpg',
   },
   {
     id: 'PIC-05',
@@ -53,7 +53,7 @@ export const photoMosaic = [
     ratio: '2 / 3',
     width: '34%',
     align: 'end',
-    src: '',
+    src: '/media/pic-05.jpg',
   },
   {
     id: 'PIC-06',
@@ -63,7 +63,7 @@ export const photoMosaic = [
     ratio: '3 / 4',
     width: '40%',
     align: 'start',
-    src: '',
+    src: '/media/pic-06.jpg',
   },
   {
     id: 'PIC-07',
@@ -73,6 +73,6 @@ export const photoMosaic = [
     ratio: '3 / 2',
     width: '48%',
     align: 'end',
-    src: '',
+    src: '/media/pic-07.jpg',
   },
 ]

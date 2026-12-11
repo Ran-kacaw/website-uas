@@ -55,8 +55,9 @@ export const mediaManifest = [
     recommendedFileName: 'p04-video-motor-valley-poster.jpg',
     recommendedVideoFileName: 'p04-video-motor-valley.mp4',
     posterSrc: '',
-    videoSrc: '',
+    videoSrc: '/media/video/p04-video-motor-valley.mp4',
     scrimStrength: 'strong',
+    overlayOpacity: 0.5,
   },
   {
     id: 'P04-CARD-VEHICLE',
@@ -65,7 +66,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Detail kendaraan atau siluet mobil Italia',
     recommendedFileName: 'p04-card-vehicle.jpg',
-    src: '',
+    src: '/media/p04-card-vehicle.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -75,7 +76,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Suasana paddock atau bengkel tim',
     recommendedFileName: 'p04-card-paddock.jpg',
-    src: '',
+    src: '/media/p04-card-paddock.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -87,8 +88,9 @@ export const mediaManifest = [
     recommendedFileName: 'p05-video-grand-prix-poster.jpg',
     recommendedVideoFileName: 'p05-video-grand-prix.mp4',
     posterSrc: '',
-    videoSrc: '',
+    videoSrc: '/media/video/p05-video-grand-prix.mp4',
     scrimStrength: 'strong',
+    overlayOpacity: 0.3,
   },
   {
     id: 'P05-TIFOSI-CARD',
@@ -97,7 +99,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Kerumunan Tifosi dengan atribut merah',
     recommendedFileName: 'p05-tifosi-card.jpg',
-    src: '',
+    src: '/media/p05-tifosi-card.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -109,8 +111,9 @@ export const mediaManifest = [
     recommendedFileName: 'p06-video-monza-poster.jpg',
     recommendedVideoFileName: 'p06-video-monza.mp4',
     posterSrc: '',
-    videoSrc: '',
+    videoSrc: '/media/video/p06-video-monza.mp4',
     scrimStrength: 'strong',
+    overlayOpacity: 0.5,
   },
   {
     id: 'P06-FUNFACT-HISTORY',
@@ -119,7 +122,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Foto hitam putih sirkuit Monza tempo dulu',
     recommendedFileName: 'p06-funfact-history.jpg',
-    src: '',
+    src: '/media/p06-funfact-history.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -129,7 +132,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Podium Grand Prix Italia 2026',
     recommendedFileName: 'p06-funfact-2026.jpg',
-    src: '',
+    src: '/media/p06-funfact-2026.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -139,7 +142,7 @@ export const mediaManifest = [
     aspectRatio: '16:9',
     description: 'Area sirkuit Monza yang dapat dikunjungi',
     recommendedFileName: 'p07-circuit-area.jpg',
-    src: '',
+    src: '/media/p07-circuit-area.jpg',
     scrimStrength: 'strong',
   },
   {
@@ -149,7 +152,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Press Room Monza',
     recommendedFileName: 'p07-card-press.jpg',
-    src: '',
+    src: '/media/p07-card-press.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -159,7 +162,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Briefing Room Monza',
     recommendedFileName: 'p07-card-briefing.jpg',
-    src: '',
+    src: '/media/p07-card-briefing.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -169,7 +172,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Podium Monza',
     recommendedFileName: 'p07-card-podium.jpg',
-    src: '',
+    src: '/media/p07-card-podium.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -179,7 +182,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Race Control Monza',
     recommendedFileName: 'p07-card-race-control.jpg',
-    src: '',
+    src: '/media/p07-card-race-control.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -189,7 +192,7 @@ export const mediaManifest = [
     aspectRatio: '16:9',
     description: 'Kendaraan Track Tour di lintasan',
     recommendedFileName: 'p07-card-track-tour.jpg',
-    src: '',
+    src: '/media/p07-card-track-tour.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -199,8 +202,9 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Interior Ferrari Museum Maranello',
     recommendedFileName: 'p08-museum-main.jpg',
-    src: '',
+    src: '/media/p08-museum-main.jpg',
     scrimStrength: 'strong',
+    overlayOpacity: 0.4,
   },
   {
     id: 'P08-GALLERY-01',
@@ -209,7 +213,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Koleksi mobil balap Formula 1',
     recommendedFileName: 'p08-gallery-01.jpg',
-    src: '',
+    src: '/media/p08-gallery-01.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -219,7 +223,7 @@ export const mediaManifest = [
     aspectRatio: '3:2',
     description: 'Detail desain kendaraan museum',
     recommendedFileName: 'p08-gallery-02.jpg',
-    src: '',
+    src: '/media/p08-gallery-02.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -229,7 +233,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Ruang pamer museum',
     recommendedFileName: 'p08-gallery-03.jpg',
-    src: '',
+    src: '/media/p08-gallery-03.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -239,7 +243,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Lamborghini Museum, Sant’Agata Bolognese',
     recommendedFileName: 'p09-card-lamborghini.jpg',
-    src: '',
+    src: '/media/p09-card-lamborghini.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -249,7 +253,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Pagani Museum, San Cesario sul Panaro',
     recommendedFileName: 'p09-card-pagani.jpg',
-    src: '',
+    src: '/media/p09-card-pagani.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -259,7 +263,7 @@ export const mediaManifest = [
     aspectRatio: '4:5',
     description: 'Ducati Museum, Bologna',
     recommendedFileName: 'p09-card-ducati.jpg',
-    src: '',
+    src: '/media/p09-card-ducati.jpg',
     scrimStrength: 'normal',
   },
   {
@@ -271,8 +275,9 @@ export const mediaManifest = [
     recommendedFileName: 'p10-video-road-poster.jpg',
     recommendedVideoFileName: 'p10-video-road.mp4',
     posterSrc: '',
-    videoSrc: '',
+    videoSrc: '/media/video/p10-video-road.mp4',
     scrimStrength: 'strong',
+    overlayOpacity: 0.3,
   },
 ]
 
